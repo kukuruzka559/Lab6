@@ -74,6 +74,8 @@ fun FruitNavigation() {
 
                 TopAppBar(
 
+                    modifier = Modifier.height(56.dp), expandedHeight = 56.dp, windowInsets = WindowInsets(0, 0, 0, 0),
+
                     title = { Text("Фрукты") },
 
                     navigationIcon = {
