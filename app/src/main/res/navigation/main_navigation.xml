@@ -6,14 +6,14 @@
 
     <fragment
         android:id="@+id/arsentiyFragment"
-        android:name="com.example.lab6.ArsentiyFragment"
+        android:name="com.example.lab6.senya.ArsentiyFragment"
         android:label="Арсентий" />
     <fragment
         android:id="@+id/hezretFragment"
-        android:name="com.example.lab6.HezretFragment"
+        android:name="com.example.lab6.hezret.HezretFragment"
         android:label="Хезрет" />
     <fragment
         android:id="@+id/nastyaFragment"
-        android:name="com.example.lab6.NastyaFragment"
+        android:name="com.example.lab6.nastya.NastyaFragment"
         android:label="Настя" />
 </navigation>
