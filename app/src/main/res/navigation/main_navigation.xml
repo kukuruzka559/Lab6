@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_navigation"
+    app:startDestination="@id/arsentiyFragment">
+
+    <fragment
+        android:id="@+id/arsentiyFragment"
+        android:name="com.example.lab6.ArsentiyFragment"
+        android:label="Арсентий" />
+    <fragment
+        android:id="@+id/hezretFragment"
+        android:name="com.example.lab6.HezretFragment"
+        android:label="Хезрет" />
+    <fragment
+        android:id="@+id/nastyaFragment"
+        android:name="com.example.lab6.NastyaFragment"
+        android:label="Настя" />
+</navigation>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/arsentiyFragment" android:title="Арсентий" />
+    <item android:id="@+id/hezretFragment" android:title="Хезрет" />
+    <item android:id="@+id/nastyaFragment" android:title="Настя" />
+</menu>
