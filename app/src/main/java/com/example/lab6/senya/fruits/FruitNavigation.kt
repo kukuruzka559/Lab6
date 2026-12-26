@@ -19,14 +19,12 @@ import com.example.lab6.R
 @Composable
 fun FruitNavigation() {
 
-    // Контроллер навигации
     val navController = rememberNavController()
 
-    // Состояние бокового меню
+//    боковое suspend coroutine через scope
     val drawerState = rememberDrawerState(
         initialValue = DrawerValue.Closed
     )
-
     val scope = rememberCoroutineScope()
 
     // Текущий экран
@@ -35,8 +33,6 @@ fun FruitNavigation() {
         .value?.destination?.route
     var menuExpanded by remember { mutableStateOf(false) }
 
-
-    // Боковое меню
     ModalNavigationDrawer(
 
         drawerState = drawerState,
