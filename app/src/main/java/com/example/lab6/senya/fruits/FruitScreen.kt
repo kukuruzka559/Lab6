@@ -31,14 +31,12 @@ fun FruitScreen(
 
     ) {
 
-        // Название фрукта
         Text(
             text = title,
             fontSize = 32.sp,
             modifier = Modifier.padding(16.dp)
         )
 
-        // Картинка
         Image(
             painter = painterResource(id = image),
 
@@ -51,7 +49,6 @@ fun FruitScreen(
             contentScale = ContentScale.Fit
         )
 
-        // Описание
         Text(
             text = "Допустим $title. Я просто текст",
 
@@ -66,7 +63,6 @@ fun FruitScreen(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // Кнопка
         Button(
             onClick = onUpClick
         ) {

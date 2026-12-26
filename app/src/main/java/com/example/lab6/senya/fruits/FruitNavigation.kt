@@ -27,10 +27,10 @@ fun FruitNavigation() {
     )
     val scope = rememberCoroutineScope()
 
-    // Текущий экран
     val currentRoute = navController
         .currentBackStackEntryAsState()
         .value?.destination?.route
+//    для троеточия
     var menuExpanded by remember { mutableStateOf(false) }
 
     ModalNavigationDrawer(
@@ -68,10 +68,8 @@ fun FruitNavigation() {
 
     ) {
 
-        // Основной интерфейс
         Scaffold(
 
-            // Верхняя панель
             topBar = {
 
                 TopAppBar(
@@ -94,6 +92,7 @@ fun FruitNavigation() {
                         }
                     },
 
+//                    доп кнопки
                     actions = {
                         IconButton(onClick = { menuExpanded = true }) {
                             Icon(
@@ -122,7 +121,6 @@ fun FruitNavigation() {
                 )
             },
 
-            // Нижняя навигация
             bottomBar = {
 
                 NavigationBar {
@@ -164,6 +162,7 @@ fun FruitNavigation() {
 
                 startDestination = "orange",
 
+//                их передает скафорд
                 modifier = Modifier.padding(paddingValues)
 
             ) {
