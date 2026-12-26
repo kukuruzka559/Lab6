@@ -33,6 +33,7 @@ fun FruitNavigation() {
     val currentRoute = navController
         .currentBackStackEntryAsState()
         .value?.destination?.route
+    var menuExpanded by remember { mutableStateOf(false) }
 
 
     // Боковое меню
@@ -79,7 +80,7 @@ fun FruitNavigation() {
 
                 TopAppBar(
 
-                    title = { Text("Мои фрукты") },
+                    title = { Text("Фрукты") },
 
                     navigationIcon = {
 
@@ -98,11 +99,28 @@ fun FruitNavigation() {
                     },
 
                     actions = {
-                        IconButton(onClick = {}) {
+                        IconButton(onClick = { menuExpanded = true }) {
                             Icon(
                                 Icons.Default.MoreVert,
                                 contentDescription = "Дополнительно"
                             )
+                        }
+
+                        DropdownMenu(
+                            expanded = menuExpanded,
+                            onDismissRequest = { menuExpanded = false }
+                        ) {
+                            fruits.forEach { fruit ->
+                                DropdownMenuItem(
+                                    text = { Text(fruit.title) },
+                                    onClick = {
+                                        navController.navigate(fruit.route) {
+                                            launchSingleTop = true
+                                        }
+                                        menuExpanded = false
+                                    }
+                                )
+                            }
                         }
                     }
                 )
