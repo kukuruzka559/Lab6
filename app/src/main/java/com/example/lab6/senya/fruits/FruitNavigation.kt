@@ -1,0 +1,189 @@
+package com.example.lab6.senya.fruits
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.*
+import com.example.lab6.senya.fruits.FruitScreen
+import kotlinx.coroutines.launch
+import com.example.lab6.R
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FruitNavigation() {
+
+    // Контроллер навигации
+    val navController = rememberNavController()
+
+    // Состояние бокового меню
+    val drawerState = rememberDrawerState(
+        initialValue = DrawerValue.Closed
+    )
+
+    val scope = rememberCoroutineScope()
+
+    // Текущий экран
+    val currentRoute = navController
+        .currentBackStackEntryAsState()
+        .value?.destination?.route
+
+
+    // Боковое меню
+    ModalNavigationDrawer(
+
+        drawerState = drawerState,
+
+        drawerContent = {
+
+            ModalDrawerSheet {
+
+                Text(
+                    text = "Меню",
+                    modifier = Modifier.padding(16.dp),
+                    fontSize = 24.sp
+                )
+
+                fruits.forEach { fruit ->
+
+                    NavigationDrawerItem(
+                        label = { Text(fruit.title) },
+
+                        selected = currentRoute == fruit.route,
+
+                        onClick = {
+                            navController.navigate(fruit.route)
+
+                            scope.launch {
+                                drawerState.close()
+                            }
+                        }
+                    )
+                }
+            }
+        }
+
+    ) {
+
+        // Основной интерфейс
+        Scaffold(
+
+            // Верхняя панель
+            topBar = {
+
+                TopAppBar(
+
+                    title = { Text("Мои фрукты") },
+
+                    navigationIcon = {
+
+                        IconButton(
+                            onClick = {
+                                scope.launch {
+                                    drawerState.open()
+                                }
+                            }
+                        ) {
+                            Icon(
+                                Icons.Default.Menu,
+                                contentDescription = "Меню"
+                            )
+                        }
+                    },
+
+                    actions = {
+                        IconButton(onClick = {}) {
+                            Icon(
+                                Icons.Default.MoreVert,
+                                contentDescription = "Дополнительно"
+                            )
+                        }
+                    }
+                )
+            },
+
+            // Нижняя навигация
+            bottomBar = {
+
+                NavigationBar {
+
+                    fruits.forEach { fruit ->
+
+                        NavigationBarItem(
+
+                            selected = currentRoute == fruit.route,
+
+                            onClick = {
+                                navController.navigate(fruit.route) {
+                                    launchSingleTop = true
+                                }
+                            },
+
+                            icon = {
+                                Image(
+                                    painter = painterResource(id = fruit.icon),
+                                    contentDescription = fruit.title,
+                                    modifier = Modifier.size(28.dp)
+                                )
+                            },
+
+                            label = {
+                                Text(fruit.title)
+                            }
+                        )
+                    }
+                }
+            }
+
+        ) { paddingValues ->
+
+            // Контейнер для внутренних экранов
+            NavHost(
+
+                navController = navController,
+
+                startDestination = "orange",
+
+                modifier = Modifier.padding(paddingValues)
+
+            ) {
+
+                composable("orange") {
+                    FruitScreen(
+                        title = "Апельсин",
+                        image = R.drawable.orange,
+                        onUpClick = {
+                            navController.popBackStack()
+                        }
+                    )
+                }
+
+                composable("banana") {
+                    FruitScreen(
+                        title = "Банан",
+                        image = R.drawable.banana,
+                        onUpClick = {
+                            navController.popBackStack()
+                        }
+                    )
+                }
+
+                composable("lemon") {
+                    FruitScreen(
+                        title = "Лимон",
+                        image = R.drawable.lemon,
+                        onUpClick = {
+                            navController.popBackStack()
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
